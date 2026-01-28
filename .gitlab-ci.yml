@@ -188,7 +188,9 @@ cloud-backend:
     - ssh -o "StrictHostKeyChecking=no" -i publickey $CLOUD_USER@$CLOUD_HOST -p $CLOUD_PORT "
       cd ~/GRMS;
       echo "$CI_REGISTRY_PASSWORD" | docker login $CI_REGISTRY -u $CI_REGISTRY_USER --password-stdin;
-      docker compose pull django;
+      docker compose pull backend &&
+      docker compose down backend nginx &&
+      docker compose up backend nginx -d;
       "
 
 cloud-frontend:
