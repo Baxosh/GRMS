@@ -17,7 +17,7 @@ vesna-backend:
     - test_ci_cd
   script:
     - apk add --no-cache openssh-client
-    - echo "$VESNA_PRIVATE_KEY" >> publickey && chmod 600 publickey
+    - echo "$CLOUD_PRIVATE_KEY" >> publickey && chmod 600 publickey
     - ssh -o "StrictHostKeyChecking=no" -i publickey $VESNA_USER@$VESNA_HOST -p $VESNA_PORT "
       cd ~/GRMS;
       echo "$CI_REGISTRY_PASSWORD" | docker login $CI_REGISTRY -u $CI_REGISTRY_USER --password-stdin;
