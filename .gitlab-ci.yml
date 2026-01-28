@@ -18,12 +18,10 @@ vesna-backend:
   script:
     - apk add --no-cache openssh-client
     - echo "$CLOUD_PRIVATE_KEY" >> publickey && chmod 600 publickey
-    - ssh -o "StrictHostKeyChecking=no" -i publickey $VESNA_USER@$VESNA_HOST -p $VESNA_PORT "
+    - ssh -o "StrictHostKeyChecking=no" -i publickey $CLOUD_USER@$CLOUD_HOST -p $CLOUD_PORT "
       cd ~/GRMS;
       echo "$CI_REGISTRY_PASSWORD" | docker login $CI_REGISTRY -u $CI_REGISTRY_USER --password-stdin;
-      docker compose pull backend &&
-      docker compose down backend nginx &&
-      docker compose up backend nginx -d;
+      docker compose pull django;
       "
 
 vesna-frontend:
