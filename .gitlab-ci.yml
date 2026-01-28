@@ -186,7 +186,8 @@ cloud-backend:
     - apk add --no-cache openssh-client
     - echo "$CLOUD_PRIVATE_KEY" >> publickey && chmod 600 publickey
     - |
-      ssh -o "StrictHostKeyChecking=no" -i publickey $CLOUD_USER@$CLOUD_HOST -p $CLOUD_PORT \
-        "cd ~/GRMS && \
-         echo ${CI_REGISTRY_PASSWORD} | docker login ${CI_REGISTRY} -u ${CI_REGISTRY_USER} --password-stdin && \
-         docker compose pull django"
+      ssh -o "StrictHostKeyChecking=no" -i publickey $CLOUD_USER@$CLOUD_HOST -p $CLOUD_PORT << 'ENDSSH'
+        cd ~/GRMS
+        echo "$CI_REGISTRY_PASSWORD" | docker login $CI_REGISTRY -u $CI_REGISTRY_USER --password-stdin
+        docker compose pull django
+      ENDSSH
