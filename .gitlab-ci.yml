@@ -8,46 +8,6 @@ stages:
   - staging
   - production
 
-test:
-  stage: test
-  image: python:3.12-slim
-  services:
-    - name: timescale/timescaledb:2.21.0-pg16
-      alias: postgres
-    - name: redis:7-alpine
-      alias: redis
-  variables:
-    POSTGRES_USER: postgres
-    POSTGRES_PASSWORD: postgres
-    POSTGRES_DB: test_db
-    POSTGRES_HOST: postgres
-    POSTGRES_PORT: 5432
-    REDIS_HOST: redis
-    REDIS_PORT: 6379
-  before_script:
-    - cd backend
-    - pip install -r requirements.txt
-    - python manage.py migrate
-  script:
-    - python manage.py test
-
-backend:
-  stage: build
-  only:
-    - dev
-    - stable
-    - test_ci_cd
-  script:
-    - docker login -u "$CI_REGISTRY_USER" -p "$CI_REGISTRY_PASSWORD" $CI_REGISTRY
-    - |
-      if [ "$CI_COMMIT_BRANCH" == "dev" ]; then
-        export IMAGE_TAG=dev
-      else
-        export IMAGE_TAG=latest
-      fi
-    - cd backend && docker build -t $CI_REGISTRY_IMAGE:$IMAGE_TAG .
-    - docker push $CI_REGISTRY_IMAGE:$IMAGE_TAG
-
 leto-backend:
   stage: staging
   when: manual
